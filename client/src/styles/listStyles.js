@@ -31,4 +31,9 @@ export const listStyles = StyleSheet.create({
         fontWeight: 'bold',
         marginBottom: 5,
     },
+    sectionHeader: {
+        fontSize: 20,
+        fontWeight: 'bold',
+        marginBottom: 5,
+    },
 });
