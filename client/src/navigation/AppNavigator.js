@@ -14,6 +14,7 @@ import RegistrationForm from '../screens/parent/registration_form';
 import LoginPage from '../screens/auth/login_page';
 import SignUpPage from '../screens/auth/signup_page';
 import RequireAuth from '../auth/RequireAuth';
+import TeacherStudentsPage from '../screens/teacher_students_page';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -52,6 +53,10 @@ export default function AppNavigator() {
 </Stack.Screen>
                 <Stack.Screen name="Login" component={LoginPage} />
                 <Stack.Screen name="SignUp" component={SignUpPage} />
+                <Stack.Screen name="TeacherStudents" component={TeacherStudentsPage} options={({ route }) => ({
+                    headerShown: true,
+                    title: route.params?.name ? `${route.params.name}'s Students` : 'Teacher Students',
+                })}/>
             </Stack.Navigator>
         </NavigationContainer>
     );

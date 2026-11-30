@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, Text, FlatList } from 'react-native';
+import { View, Text, FlatList, Pressable } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import apiClient from '../api/client.js';
 import { listStyles as styles } from '../styles/listStyles.js';
+import { useNavigation } from '@react-navigation/native';
 import { EmptyState, ErrorView, LoadingView } from '../components/StateViews.js';
 
 export default function TeachersPage() {
@@ -11,6 +12,8 @@ export default function TeachersPage() {
         queryKey: ['teachers'],
         queryFn: () => apiClient.get('/admin/teachers'),
     });
+    const navigation = useNavigation();
+    console.log("Teacher Data: ", data);
 
     // Use the shared views for loading and failed requests.
     if (isLoading) return <LoadingView />;
@@ -37,13 +40,13 @@ export default function TeachersPage() {
                         .join(', ');
                     
                     return (
-                        <View style={styles.card}>
+                        <Pressable style={styles.card} onPress={() => navigation.navigate('TeacherStudents', {id: item.id, name: item.name})}>
                             <Text style={styles.itemTitle}>{item.name}</Text>
                             <Text>Email: {item.email}</Text>
                             <Text>Phone: {item.phone_number}</Text>
                             <Text>Courses: {programs || 'No courses assigned'}</Text>
                             <Text>Time Slots: {timeSlots || 'No time slots assigned'}</Text>
-                        </View>
+                        </Pressable>
                     );
                 }}
             />
